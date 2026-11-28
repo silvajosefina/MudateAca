@@ -1,5 +1,6 @@
 import { Images } from 'lucide-react'
 import CarruselFotos from './CarruselFotos'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 
 interface GaleriaMosaicoProps {
     fotos: string[]
@@ -52,7 +53,9 @@ function GaleriaMosaico({ fotos, descripcion, onAbrir }: GaleriaMosaicoProps) {
                     aria-label="Ver foto principal en la galería"
                 >
                     <img
-                        src={fotos[0]}
+                        src={imagenOptimizada(fotos[0], ANCHO_IMAGEN.detalle)}
+                        fetchPriority="high"
+                        decoding="async"
                         alt={`Foto principal de ${descripcion}`}
                         className="w-full h-full object-cover group-hover:brightness-90 transition-[filter]"
                     />
@@ -69,7 +72,9 @@ function GaleriaMosaico({ fotos, descripcion, onAbrir }: GaleriaMosaicoProps) {
                             aria-label={esUltimaConMas ? `Ver las ${fotos.length} fotos de la galería` : `Ver foto ${indice + 2}`}
                         >
                             <img
-                                src={foto}
+                                src={imagenOptimizada(foto, ANCHO_IMAGEN.tarjeta)}
+                                loading="lazy"
+                                decoding="async"
                                 alt={`Foto ${indice + 2} de ${descripcion}`}
                                 className="w-full h-full object-cover group-hover:brightness-90 transition-[filter]"
                             />

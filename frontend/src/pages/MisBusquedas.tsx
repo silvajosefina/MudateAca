@@ -33,6 +33,7 @@ import { mostrarToast } from '../utils/toast'
 import { formatearMiles, formatearPrecio, quitarFormatoMiles } from '../utils/formato'
 import type { BusquedaActiva, BusquedaFormData } from '../types/busqueda'
 import { ETIQUETAS_TIPO_INMUEBLE, type ModalidadAlquiler, type TipoInmueble } from '../types/publicacion'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 
 const OPCIONES_MINIMO = [0, 1, 2, 3, 4, 5]
 const RESULTADOS_POR_PAGINA = 5
@@ -141,7 +142,7 @@ function ListaCoincidencias({ busqueda }: { busqueda: BusquedaActiva }) {
                 >
                     <div className="w-16 h-16 rounded-lg overflow-hidden bg-surface-hover shrink-0">
                         {publicacion.fotos[0] && (
-                            <img src={publicacion.fotos[0]} alt={publicacion.descripcion} className="w-full h-full object-cover" />
+                            <img src={imagenOptimizada(publicacion.fotos[0], ANCHO_IMAGEN.miniatura)} alt={publicacion.descripcion} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                         )}
                     </div>
                     <div className="flex-1 min-w-0">

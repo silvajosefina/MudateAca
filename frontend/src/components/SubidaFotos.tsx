@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { ImagePlus, X } from 'lucide-react'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 
 interface SubidaFotosProps {
     fotos: string[]
@@ -50,7 +51,7 @@ function SubidaFotos({ fotos, onChange, minimo = 3, error }: SubidaFotosProps) {
             <div className="flex flex-wrap gap-3">
                 {fotos.map((foto, indice) => (
                     <div key={indice} className="relative w-24 h-24 rounded-lg overflow-hidden border border-border">
-                        <img src={foto} alt={`Foto ${indice + 1}`} className="w-full h-full object-cover" />
+                        <img src={imagenOptimizada(foto, ANCHO_IMAGEN.miniatura)} alt={`Foto ${indice + 1}`} decoding="async" className="w-full h-full object-cover" />
                         <button
                             type="button"
                             onClick={() => handleQuitar(indice)}

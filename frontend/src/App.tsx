@@ -28,6 +28,7 @@ const PanelAdministracion = lazy(() => import('./pages/PanelAdministracion'))
 const AdminUsuarios = lazy(() => import('./pages/AdminUsuarios'))
 const AdminPublicaciones = lazy(() => import('./pages/AdminPublicaciones'))
 const AdminReclamos = lazy(() => import('./pages/AdminReclamos'))
+const PaginaNoEncontrada = lazy(() => import('./pages/PaginaNoEncontrada'))
 
 const ROLES_ANUNCIANTE = ['propietario', 'inmobiliaria'] as const
 
@@ -171,6 +172,7 @@ function App() {
             </RutaPrivada>
           }
         />
+        <Route path="*" element={<PaginaNoEncontrada />} />
       </Routes>
       </Suspense>
       <ToastViewport />

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 
 interface ModalGaleriaProps {
     fotos: string[]
@@ -59,7 +60,8 @@ function ModalGaleria({ fotos, descripcion, indiceInicial, onClose }: ModalGaler
 
             <div className="relative flex-1 flex items-center justify-center min-h-0 px-4" onClick={(e) => e.stopPropagation()}>
                 <img
-                    src={fotos[indice]}
+                    src={imagenOptimizada(fotos[indice], ANCHO_IMAGEN.completa)}
+                    decoding="async"
                     alt={`Foto ${indice + 1} de ${descripcion}`}
                     className="max-w-full max-h-full object-contain rounded-lg"
                 />
@@ -101,7 +103,7 @@ function ModalGaleria({ fotos, descripcion, indiceInicial, onClose }: ModalGaler
                             className={`shrink-0 w-14 h-14 rounded-md overflow-hidden border-2 cursor-pointer transition-colors ${i === indice ? 'border-primary' : 'border-transparent opacity-60 hover:opacity-100'
                                 }`}
                         >
-                            <img src={foto} alt="" className="w-full h-full object-cover" />
+                            <img src={imagenOptimizada(foto, ANCHO_IMAGEN.miniatura)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                         </button>
                     ))}
                 </div>

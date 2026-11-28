@@ -8,6 +8,7 @@ import { mostrarToast } from '../utils/toast'
 import { formatearPrecio } from '../utils/formato'
 import { ETIQUETAS_TIPO_INMUEBLE, type Publicacion } from '../types/publicacion'
 import { nombreDelAnunciante } from '../utils/formato'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 
 interface TarjetaPublicacionProps {
     publicacion: Publicacion
@@ -53,7 +54,9 @@ function TarjetaPublicacion({ publicacion, onFavoritoCambiado, vista = 'grilla' 
             >
                 {publicacion.fotos[0] ? (
                     <img
-                        src={publicacion.fotos[0]}
+                        src={imagenOptimizada(publicacion.fotos[0], ANCHO_IMAGEN.tarjeta)}
+                        loading="lazy"
+                        decoding="async"
                         alt={publicacion.descripcion}
                         className="w-full h-full object-cover"
                     />

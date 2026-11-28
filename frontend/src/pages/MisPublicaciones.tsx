@@ -13,6 +13,7 @@ import { obtenerSesion } from '../servicios/sesion'
 import { mostrarToast } from '../utils/toast'
 import { formatearPrecio } from '../utils/formato'
 import { etiquetaNotaModeracion } from '../utils/moderacion'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 import {
     ETIQUETAS_ESTADO_PUBLICACION,
     ETIQUETAS_TIPO_INMUEBLE,
@@ -213,7 +214,9 @@ function MisPublicaciones() {
                                     >
                                         {publicacion.fotos[0] ? (
                                             <img
-                                                src={publicacion.fotos[0]}
+                                                src={imagenOptimizada(publicacion.fotos[0], ANCHO_IMAGEN.tarjeta)}
+                                                loading="lazy"
+                                                decoding="async"
                                                 alt={publicacion.descripcion}
                                                 className="w-full h-full object-cover"
                                             />

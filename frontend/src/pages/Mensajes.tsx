@@ -20,6 +20,7 @@ import { actualizarContadores } from '../hooks/useContador'
 import { mostrarToast } from '../utils/toast'
 import { formatearPrecio, nombreDelAnunciante } from '../utils/formato'
 import type { Publicacion } from '../types/publicacion'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 
 // RF-15: el chat consulta los mensajes nuevos cada 3 segundos mientras está abierto.
 const INTERVALO_POLLING_MS = 3000
@@ -165,7 +166,9 @@ function Mensajes() {
                                     <div className="w-12 h-12 rounded-lg overflow-hidden bg-surface-hover shrink-0">
                                         {publicacion.foto && (
                                             <img
-                                                src={publicacion.foto}
+                                                src={imagenOptimizada(publicacion.foto, ANCHO_IMAGEN.miniatura)}
+                                                loading="lazy"
+                                                decoding="async"
                                                 alt={publicacion.descripcion}
                                                 className="w-full h-full object-cover"
                                             />
@@ -232,7 +235,8 @@ function Mensajes() {
                                         <div className="w-8 h-8 rounded-md overflow-hidden bg-surface-hover shrink-0">
                                             {conversacionActiva.publicacion.foto && (
                                                 <img
-                                                    src={conversacionActiva.publicacion.foto}
+                                                    src={imagenOptimizada(conversacionActiva.publicacion.foto, ANCHO_IMAGEN.miniatura)}
+                                                    decoding="async"
                                                     alt=""
                                                     className="w-full h-full object-cover"
                                                 />

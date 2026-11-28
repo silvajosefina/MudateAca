@@ -12,6 +12,7 @@ import { ETIQUETAS_ESTADO_RECLAMO, ETIQUETAS_MOTIVO_RECLAMO, type EstadoReclamo,
 import { ETIQUETAS_ROL } from '../types/usuario'
 import type { Anunciante, Publicacion } from '../types/publicacion'
 import { formatearFechaHora, nombreDelAnunciante } from '../utils/formato'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 
 type FiltroReclamo = 'todos' | EstadoReclamo
 
@@ -157,7 +158,7 @@ export function ModalDetalleReclamo({
                     >
                         <div className="w-12 h-12 rounded-lg overflow-hidden bg-surface-hover flex items-center justify-center shrink-0">
                             {publicacionResumen.foto ? (
-                                <img src={publicacionResumen.foto} alt="" className="w-full h-full object-cover" />
+                                <img src={imagenOptimizada(publicacionResumen.foto, ANCHO_IMAGEN.miniatura)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                             ) : (
                                 <Home className="w-5 h-5 text-muted" aria-hidden="true" />
                             )}

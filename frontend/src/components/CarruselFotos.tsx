@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ANCHO_IMAGEN, imagenOptimizada } from '../utils/imagenes'
 
 interface CarruselFotosProps {
     fotos: string[]
@@ -23,7 +24,8 @@ function CarruselFotos({ fotos, descripcion, claseAltura = 'aspect-video' }: Car
         <div className={`relative w-full ${claseAltura} rounded-lg overflow-hidden bg-surface-hover`}>
             {totalFotos > 0 ? (
                 <img
-                    src={fotos[indiceFoto]}
+                    src={imagenOptimizada(fotos[indiceFoto], ANCHO_IMAGEN.detalle)}
+                    decoding="async"
                     alt={`Foto ${indiceFoto + 1} de ${descripcion}`}
                     className="w-full h-full object-cover"
                 />
